@@ -1,0 +1,100 @@
+# Business Intelligence Assistant Configuration
+# UK vs US Retail Forecasting Project
+
+# Schema version (for migration tracking)
+schema_version: "1.0.0"
+
+# Data source configurations
+sources:
+  ons:
+    # UK ONS Retail Sales Index
+    url: "https://www.ons.gov.uk/file?uri=/businessindustryandtrade/retailindustry/datasets/retailsalesindex/current/retailsalesindex.csv"
+    sa_preference: "S"  # S (seasonally adjusted) or N (not seasonally adjusted)
+    
+  census:
+    # US Census Bureau Monthly Retail Trade Survey API
+    api_base: "https://api.census.gov/data/timeseries/eits/marts"
+    params:
+      get: "cell_value,time_slot_id,seasonally_adj"
+      for: "us:*"
+      time: "from 2015-01"
+      category_codes: ["44X72"]  # Retail & food services total
+      data_type_code: "SM"  # Sales Monthly
+      sa_flag: "yes"  # yes or no
+
+# I/O paths
+io:
+  data_dir: "./data"
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  
+# Network settings
+network:
+  max_retries: 3
+  backoff_min: 1.0  # seconds
+  backoff_max: 60.0  # seconds
+  timeout_s: 30
+  
+# Processing settings
+processing:
+  sa_preference: "S"  # Prefer seasonally adjusted data
+  rebase_period: "2019-01"  # Base period for rebasing indices
+  lags: [1, 3, 6, 12]  # Lag features for forecasting
+  rolling_windows: [3, 6, 12]  # Rolling window sizes (months)
+  keep_nsa_fallback: true  # Keep NSA data if SA not available
+  
+# Forecasting settings
+forecasting:
+  use_rebased: true  # Use rebased values for forecasting
+  horizon_months: 6  # Default forecast horizon
+  alpha: 0.05  # Confidence level (95% CI)
+  cv:
+    folds: 3  # Cross-validation folds
+    origin_start: "2020-01"  # Start of backtest origin
+  models:
+    enabled: ["prophet", "arima", "ets"]
+    prophet:
+      yearly_seasonality: "auto"
+      changepoint_prior_scale: 0.05
+      holidays: []
+    arima:
+      seasonal: false
+      d: "auto"
+      D: 0
+      max_p: 3
+      max_q: 3
+    ets:
+      error: "A"  # Additive
+      trend: "A"  # Additive
+      seasonal: "N"  # None
+  series:
+    filter:
+      countries: ["UK", "US"]
+      sa_flag: "S"
+      kinds: ["value_index", "sales_value"]
+      
+# Dashboard settings
+dashboard:
+  theme: "streamlit"
+  default_view: "overview"
+  cache_ttl: 3600  # seconds
+  
+# LLM settings
+llm:
+  provider: "openai"  # or "anthropic"
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 1000
+  prompt_templates_dir: "./llm/prompts"
+  
+# Logging settings
+logging:
+  config_file: "./configs/logging.ini"
+  level: "INFO"
+  
+# Feature flags
+features:
+  enable_gradio_chat: false
+  enable_anomaly_detection: true
+  enable_llm_insights: true
+  enable_category_mapping: true

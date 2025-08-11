@@ -1,0 +1,36 @@
+# Ruff configuration for Business Intelligence Assistant
+
+# Target Python 3.11+
+target-version = "py311"
+
+# Line length
+line-length = 100
+
+[lint]
+# Enable specific rule sets
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings  
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "DTZ",  # flake8-datetimez
+    "RUF",  # Ruff-specific rules
+]
+
+# Ignore specific rules
+ignore = [
+    "E501",  # Line too long (handled by formatter)
+    "B008",  # Do not perform function calls in argument defaults
+    "SIM105", # Use contextlib.suppress instead of try-except-pass
+]
+
+[lint.isort]
+known-first-party = ["ingestion", "processing", "forecasting", "dashboard", "analysis", "llm"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101"]  # Allow assert in tests
+"__init__.py" = ["F401"]  # Allow unused imports in __init__ files

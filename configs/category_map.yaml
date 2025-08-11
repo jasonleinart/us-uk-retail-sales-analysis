@@ -1,0 +1,109 @@
+# Category Mapping for UK ONS and US Census Retail Categories
+# Maps equivalent retail categories between UK and US datasets
+
+# UK ONS Category Codes to US NAICS mappings
+uk_to_us:
+  # UK Total Retail maps to US Total Retail & Food Services
+  "TOTAL": "44X72"
+  
+  # Common retail categories (when available)
+  "CLOTHING": "448"  # Clothing and clothing accessories stores
+  "FOOD": "445"      # Food and beverage stores  
+  "MOTOR": "441"     # Motor vehicle and parts dealers
+  "FURNITURE": "442" # Furniture and home furnishings stores
+  "ELECTRONICS": "443" # Electronics and appliance stores
+  "HEALTH": "446"    # Health and personal care stores
+  "GAS": "447"       # Gasoline stations
+  "SPORTS": "451"    # Sporting goods, hobby, musical instrument, and book stores
+  "GENERAL": "452"   # General merchandise stores
+  "MISC": "453"      # Miscellaneous store retailers
+  "NONSTORE": "454"  # Non-store retailers
+
+# US NAICS Category Codes to UK ONS mappings  
+us_to_uk:
+  "44X72": "TOTAL"   # Retail & Food Services Total
+  "441": "MOTOR"     # Motor vehicle and parts dealers
+  "442": "FURNITURE" # Furniture and home furnishings stores
+  "443": "ELECTRONICS" # Electronics and appliance stores
+  "444": "BUILDING"  # Building material and garden equipment stores  
+  "445": "FOOD"      # Food and beverage stores
+  "446": "HEALTH"    # Health and personal care stores
+  "447": "GAS"       # Gasoline stations
+  "448": "CLOTHING"  # Clothing and clothing accessories stores
+  "451": "SPORTS"    # Sporting goods, hobby, musical instrument, and book stores
+  "452": "GENERAL"   # General merchandise stores
+  "453": "MISC"      # Miscellaneous store retailers
+  "454": "NONSTORE"  # Non-store retailers
+
+# Harmonized category definitions
+harmonized_categories:
+  TOTAL:
+    code: "TOTAL"
+    name: "Total Retail Sales"
+    description: "All retail trade excluding automotive fuel"
+    
+  MOTOR:
+    code: "MOTOR" 
+    name: "Motor Vehicles & Parts"
+    description: "Motor vehicle and parts dealers"
+    
+  FURNITURE:
+    code: "FURNITURE"
+    name: "Furniture & Home Furnishings"
+    description: "Furniture and home furnishings stores"
+    
+  ELECTRONICS:
+    code: "ELECTRONICS"
+    name: "Electronics & Appliances"
+    description: "Electronics and appliance stores"
+    
+  BUILDING:
+    code: "BUILDING"
+    name: "Building Materials & Garden"
+    description: "Building material and garden equipment stores"
+    
+  FOOD:
+    code: "FOOD"
+    name: "Food & Beverage"
+    description: "Food and beverage stores"
+    
+  HEALTH:
+    code: "HEALTH"
+    name: "Health & Personal Care"
+    description: "Health and personal care stores"
+    
+  GAS:
+    code: "GAS"
+    name: "Gasoline Stations"
+    description: "Gasoline stations"
+    
+  CLOTHING:
+    code: "CLOTHING"
+    name: "Clothing & Accessories"
+    description: "Clothing and clothing accessories stores"
+    
+  SPORTS:
+    code: "SPORTS"
+    name: "Sporting Goods & Recreation"
+    description: "Sporting goods, hobby, musical instrument, and book stores"
+    
+  GENERAL:
+    code: "GENERAL"
+    name: "General Merchandise"
+    description: "General merchandise stores"
+    
+  MISC:
+    code: "MISC"
+    name: "Miscellaneous Retail"
+    description: "Miscellaneous store retailers"
+    
+  NONSTORE:
+    code: "NONSTORE"
+    name: "Non-Store Retailers"
+    description: "Non-store retailers (online, mail-order, etc.)"
+
+# Notes:
+# - UK ONS uses different categorization system than US NAICS
+# - This mapping provides best-effort alignment for comparative analysis
+# - Some categories may not have perfect equivalents between systems
+# - TOTAL category represents the broadest retail aggregate available in both datasets

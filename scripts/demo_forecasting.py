@@ -58,8 +58,8 @@ class MockProphet:
 # Mock imports for demo
 sys.modules['prophet'] = type('MockModule', (), {'Prophet': MockProphet})()
 
-from forecasting.models import ForecastModelFactory, ProphetForecaster, calculate_forecast_metrics
-from forecasting.backtest import TimeSeriesBacktester, BacktestConfig
+from analysis_toolkit.forecast.models import ForecastModelFactory, ProphetForecaster, calculate_forecast_metrics
+from analysis_toolkit.forecast.backtest import TimeSeriesBacktester, BacktestConfig
 
 
 def create_synthetic_retail_data(start_date='2022-01-01', periods=24, country='UK', series_kind='volume_index'):

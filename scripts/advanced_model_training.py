@@ -33,12 +33,12 @@ warnings.filterwarnings('ignore')
 project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
 
-from forecasting.data_split import SplitConfig, SplitterFactory
-from forecasting.models import calculate_forecast_metrics
+from analysis_toolkit.forecast.data_split import SplitConfig, SplitterFactory
+from analysis_toolkit.forecast.models import calculate_forecast_metrics
 
 # Try to import statistical models
 try:
-    from forecasting.models import ForecastModelFactory, ProphetForecaster, SARIMAForecaster, ETSForecaster
+    from analysis_toolkit.forecast.models import ForecastModelFactory, ProphetForecaster, SARIMAForecaster, ETSForecaster
     ADVANCED_MODELS_AVAILABLE = True
 except ImportError as e:
     ADVANCED_MODELS_AVAILABLE = False

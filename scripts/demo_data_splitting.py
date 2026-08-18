@@ -28,7 +28,7 @@ from datetime import datetime, timedelta
 project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
 
-from forecasting.data_split import (
+from analysis_toolkit.forecast.data_split import (
     SplitConfig, SplitterFactory, create_multi_series_splits,
     analyze_split_characteristics, save_splits_metadata
 )

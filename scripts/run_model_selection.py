@@ -35,8 +35,8 @@ import yaml
 project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
 
-from forecasting.models import ForecastModelFactory, ProphetForecaster, SARIMAForecaster, ETSForecaster
-from forecasting.backtest import TimeSeriesBacktester, ModelComparison, BacktestConfig
+from analysis_toolkit.forecast.models import ForecastModelFactory, ProphetForecaster, SARIMAForecaster, ETSForecaster
+from analysis_toolkit.forecast.backtest import TimeSeriesBacktester, ModelComparison, BacktestConfig
 import matplotlib.pyplot as plt
 import seaborn as sns
 

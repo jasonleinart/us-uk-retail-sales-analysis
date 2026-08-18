@@ -33,12 +33,12 @@ from typing import Dict, List, Optional, Tuple
 project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
 
-from forecasting.data_split import (
+from analysis_toolkit.forecast.data_split import (
     SplitConfig, SplitterFactory, create_multi_series_splits, 
     analyze_split_characteristics
 )
-from forecasting.models import ForecastModelFactory, calculate_forecast_metrics
-from forecasting.backtest import TimeSeriesBacktester, BacktestConfig, ModelComparison
+from analysis_toolkit.forecast.models import ForecastModelFactory, calculate_forecast_metrics
+from analysis_toolkit.forecast.backtest import TimeSeriesBacktester, BacktestConfig, ModelComparison
 
 # Configure logging
 logging.basicConfig(

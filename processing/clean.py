@@ -7,6 +7,8 @@ for UK and US retail datasets.
 
 import logging
 import pandas as pd
+
+from analysis_toolkit.assess import check_time_series_gaps
 import numpy as np
 from typing import Dict, List, Tuple, Any
 from datetime import datetime
@@ -84,55 +86,34 @@ class RetailDataCleaner:
     def detect_time_series_gaps(self, df: pd.DataFrame, dataset_name: str) -> Dict[str, Any]:
         """
         Detect gaps in time series data.
-        
+
+        DELEGATES to peakscape-analysis-kit. This was hand-rolled here while the kit
+        carried its own missing-data, outlier and type checks -- two implementations
+        of one job, neither aware of the other. Gap detection was the piece the kit
+        did not have, so it moved there with its test rather than being duplicated a
+        third time.
+
+        The rest of this class deliberately did NOT move. It assesses and then ACTS
+        (flag/drop/interpolate) and scores with continuity weighted at 30% because
+        this is time series. The kit assesses and advises and never mutates. Same
+        vocabulary, different jobs.
+
         Args:
             df: Input dataframe with 'period' column
             dataset_name: Name for logging
-            
+
         Returns:
             Dictionary with gap analysis
         """
         logger.info(f"Detecting time series gaps for {dataset_name} dataset")
-        
-        df = df.copy()
-        df['period'] = pd.to_datetime(df['period'])
-        
-        gap_analysis = {
-            'dataset': dataset_name,
-            'date_range': {
-                'start': df['period'].min().strftime('%Y-%m'),
-                'end': df['period'].max().strftime('%Y-%m')
-            },
-            'expected_periods': 0,
-            'actual_periods': len(df['period'].unique()),
-            'missing_periods': [],
-            'quality_flags': []
-        }
-        
-        # Generate expected monthly periods
-        expected_periods = pd.date_range(
-            df['period'].min(), 
-            df['period'].max(), 
-            freq='MS'
-        )
-        gap_analysis['expected_periods'] = len(expected_periods)
-        
-        # Find missing periods
-        actual_periods = set(df['period'].dt.to_period('M'))
-        expected_periods_set = set(pd.to_datetime(expected_periods).to_period('M'))
-        missing_periods = expected_periods_set - actual_periods
-        
-        if missing_periods:
-            gap_analysis['missing_periods'] = [
-                str(period) for period in sorted(missing_periods)
-            ]
-            gap_analysis['quality_flags'].append(
-                f"Missing {len(missing_periods)} time periods"
+        result = check_time_series_gaps(df, period_column='period', freq='MS',
+                                        label=dataset_name)
+        if result['missing_periods']:
+            logger.warning(
+                f"{dataset_name}: Found {len(result['missing_periods'])} missing periods"
             )
-            logger.warning(f"{dataset_name}: Found {len(missing_periods)} missing periods")
-        
-        return gap_analysis
-    
+        return result
+
     def detect_outliers(self, df: pd.DataFrame, value_column: str = 'value') -> pd.DataFrame:
         """
         Detect outliers using statistical methods.
